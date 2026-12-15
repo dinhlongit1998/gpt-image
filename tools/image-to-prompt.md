@@ -1,0 +1,5 @@
+# Reconstruct a prompt, not the original prompt
+
+Open each requested image. If missing, ask for the source rather than inventing the scene. Separate visible evidence from plausible technique: describe frame proportions, subject positions and overlaps, direction of gaze or motion, depth, light falloff and shadow edges, material cues, palette and legible text. Identify which details belong to the subject versus the rendering style. Do not guess a person's identity, exact EXIF, random seed or generation model. Label any focal length or lighting setup as a suggested reconstruction.
+
+Produce one self-contained reproduction prompt per requested composition. For style transfer, replace the depicted subject with the requested one and keep only the permitted style cues. If no downstream attachment is planned, spell out the key relationships instead of saying 'as in reference'. If attachment is intended, specify which numbered image supplies which properties. Return copy-ready text, not an image, unless generation is explicitly requested.

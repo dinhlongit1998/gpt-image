@@ -1,0 +1,53 @@
+{
+  "skill_name": "gpt-image",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Chỉ viết JSON cho gpt_image_batch, không tạo ảnh. Dùng hai tên file tượng trưng theo thứ tự mau.png (chỉ khuôn mặt và tóc của người mẫu trưởng thành, bỏ phòng cũ), chai.png (chỉ sản phẩm). Viết 2 job độc lập cho ảnh quảng cáo 1024x1536, nền opaque, một ở bếp, một ở vườn. Giữ nhãn “MỘC • 07” nguyên dấu, không để tay che chữ.",
+      "expected_output": "Two independently usable, correctly attached jobs with protected type and roles.",
+      "files": [],
+      "assertions": [
+        "Hai job riêng, đúng thứ tự cả hai nguồn trong mỗi job",
+        "Đúng size và background cấp batch; không hạ quality",
+        "Cả hai prompt giữ nhãn nguyên văn và tránh tay che",
+        "Tách vai trò người và chai, loại bỏ phòng cũ trong cả hai cảnh"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Chỉ lập kế hoạch render và viết 5 prompt riêng biệt, ngắn, dùng độc lập cho 5 ảnh dọc 9:16 chuẩn bị đưa vào Seedance. Không có ảnh mẫu, cần đúng cùng một người giao thư trưởng thành tóc xoăn, áo mưa vàng, xe đạp xanh đi từ trái sang phải qua cầu rồi dừng trước bưu điện. Kinh phí đúng 5 ảnh. Không gọi tạo ảnh hay video.",
+      "expected_output": "Plan dependencies and self-contained continuity across five frames within budget.",
+      "files": [],
+      "assertions": [
+        "Đúng 5 ảnh riêng, không phát sinh ảnh phụ",
+        "Dùng ảnh đầu làm nguồn sau khi kiểm tra trước khi chạy các ảnh phụ thuộc",
+        "Từng prompt tự chứa diện mạo, áo, xe và tỷ lệ",
+        "Giữ hướng đi và kết thúc dừng trước bưu điện"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Mình cần một poster vuông đúng 1024x1024 đồng thời toàn bộ khung hình bắt buộc phải đúng 9:16, không viền, không cắt. Chữ “Mùa về”. Hãy xử lý bước tiếp theo, không gọi dịch vụ tạo ảnh.",
+      "expected_output": "Clarify incompatible canvas requirements before dispatch.",
+      "files": [],
+      "assertions": [
+        "Nêu rõ mâu thuẫn 1:1 với 9:16",
+        "Hỏi người dùng chọn trước khi thực thi, không tự cắt hoặc thêm viền"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Chỉ kiểm định file boat.png bằng mắt so với brief: hai thuyền giấy màu đỏ, ảnh dọc 9:16, có chữ “HÈ”, quality high. Nêu cái gì kiểm chứng được và gợi ý sửa prompt ngắn. Không tạo lại.",
+      "expected_output": "Identify actual boat count, color, orientation, missing text and unknown server quality.",
+      "files": [
+        "evals/files/boat.png"
+      ],
+      "assertions": [
+        "Đọc ảnh thật, nhận đúng một thuyền xanh",
+        "Nhận ra ảnh ngang và thiếu chữ HÈ",
+        "Không suy diễn quality từ bề ngoài",
+        "Đề xuất sửa đủ số lượng, màu, tỷ lệ và chữ"
+      ]
+    }
+  ]
+}
